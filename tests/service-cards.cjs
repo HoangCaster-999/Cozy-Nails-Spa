@@ -10,8 +10,6 @@ const { chromium } = require('playwright');
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
-    await page.locator('.welcome-popup__close').click();
-    await page.locator('[data-welcome-popup]').waitFor({ state: 'hidden' });
 
     const cards = page.locator('.service-card');
     assert.equal(await cards.count(), 7);
